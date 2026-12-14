@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gig Details | Campus Gig</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">Campus<span>Gig</span></a>
+        <div class="nav-buttons">
+            <a class="btn-login" href="login.html">Sign in</a>
+            <a class="button button-primary" href="index.html">Home</a>
+        </div>
+    </header>
+    <div class="dashboard-layout">
+        <aside class="sidebar" aria-label="Student navigation">
+            <p class="sidebar-label">STUDENT MENU</p>
+            <nav class="sidebar-nav">
+                <a class="nav-link" href="student-dashboard.html">Dashboard</a>
+                <a class="nav-link active" href="browse-gigs.html" aria-current="page">Browse gigs</a>
+                <a class="nav-link" href="my-applications.html">My applications</a>
+                <a class="nav-link" href="student-profile.html">My profile</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="demo-notice">Gig details are loaded from the Campus Gig database.</div>
+            <section class="page-heading">
+                <p class="eyebrow" id="gigCategory">Tutoring</p>
+                <h1 id="gigTitle">Mathematics Tutor</h1>
+                <p class="muted-text" id="gigLocation">Westlands, Nairobi · Part-time</p>
+            </section>
+            <section class="page-panel">
+                <div class="detail-grid">
+                    <div>
+                        <p class="detail-label">Payment</p>
+                        <p class="detail-value" id="gigPay">KSh 500 per session</p>
+                    </div>
+                    <div>
+                        <p class="detail-label">Category</p>
+                        <p class="detail-value" id="gigCategoryDetail">Tutoring</p>
+                    </div>
+                    <div class="full-width">
+                        <p class="detail-label">About this gig</p>
+                        <p id="gigDescription">Help a Form Four student revise algebra and basic calculus. The student is looking for someone patient who can explain topics clearly.</p>
+                    </div>
+                    <div>
+                        <p class="detail-label">Posted by</p>
+                        <p class="detail-value" id="gigEmployer">—</p>
+                    </div>
+                </div>
+            </section>
+            <section class="page-panel">
+                <h2>Apply for this gig</h2>
+                <form id="applicationForm">
+                    <div class="form-field">
+                        <label for="applicationMessage">Short message to the employer</label>
+                        <textarea id="applicationMessage" name="message" required maxlength="1000" placeholder="Briefly describe why you are interested."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="button button-primary" type="submit">Submit application</button>
+                        <a class="button button-secondary" href="browse-gigs.html">Back to gigs</a>
+                    </div>
+                    <p class="form-message" aria-live="polite"></p>
+                </form>
+            </section>
+            <footer class="page-footer">
+                <p>Campus Gig · Gig details</p>
+                <a href="my-applications.html">My applications</a>
+            </footer>
+        </main>
+    </div>
+    <script src="portal.js"></script>
+    <script src="auth.js"></script>
+    <script src="gigs.js"></script>
+</body>
+</html>

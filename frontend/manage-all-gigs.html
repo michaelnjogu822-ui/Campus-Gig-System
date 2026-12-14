@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Gigs | Campus Gig Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">Campus<span>Gig</span></a>
+        <div class="nav-buttons"><a class="btn-login" href="login.html">Sign in</a><a class="button button-primary" href="index.html">Home</a></div>
+    </header>
+    <div class="dashboard-layout">
+        <aside class="sidebar" aria-label="Administrator navigation">
+            <p class="sidebar-label">ADMIN MENU</p>
+            <nav class="sidebar-nav">
+                <a class="nav-link" href="admin-dashboard.html">Dashboard</a>
+                <a class="nav-link" href="manage-users.html">Manage users</a>
+                <a class="nav-link active" href="manage-all-gigs.html" aria-current="page">Manage gigs</a>
+                <a class="nav-link" href="system-activities.html">Activities</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="demo-notice">All posted gigs are loaded from the database.</div>
+            <section class="page-heading">
+                <p class="eyebrow">ADMINISTRATION</p>
+                <h1>Manage gigs</h1>
+                <p class="muted-text">Review gigs, employers, categories and payment amounts.</p>
+            </section>
+            <section class="page-panel">
+                <div class="filter-row">
+                    <label for="adminGigSearch">Search gigs</label>
+                    <input id="adminGigSearch" type="search" placeholder="Search title, category or employer" data-filter-target="adminGigRows">
+                </div>
+                <p class="empty-state" data-no-results hidden>No gigs match that search.</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th scope="col">Title</th><th scope="col">Category</th><th scope="col">Employer</th><th scope="col">Location</th><th scope="col">Payment</th><th scope="col">Posted</th></tr></thead>
+                        <tbody id="adminGigRows">
+                            <tr data-filter-item><td>Math Tutoring</td><td>Tutoring</td><td>glen_kimathi</td><td>Nairobi</td><td>KSh 500</td><td>2 Dec 2026</td></tr>
+                            <tr data-filter-item><td>Event Coordinator</td><td>Event Management</td><td>martin_wanjohi</td><td>Nairobi</td><td>KSh 1,500</td><td>28 Nov 2026</td></tr>
+                            <tr data-filter-item><td>Content Writer</td><td>Freelance Writing</td><td>glen_kimathi</td><td>Remote</td><td>KSh 300</td><td>22 Nov 2026</td></tr>
+                            <tr data-filter-item><td>Graphic Designer</td><td>Graphic Design</td><td>martin_wanjohi</td><td>Nairobi</td><td>KSh 800</td><td>18 Nov 2026</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <footer class="page-footer"><p>Campus Gig · Admin section</p><a href="admin-dashboard.html">Back to dashboard</a></footer>
+        </main>
+    </div>
+    <script src="portal.js"></script>
+    <script src="auth.js"></script>
+    <script src="gigs.js"></script>
+</body>
+</html>

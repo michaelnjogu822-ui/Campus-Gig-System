@@ -1,0 +1,440 @@
+/* CAMPUS GIG SYSTEM
+   AUTHENTICATION STYLESHEET */
+
+
+/* 1. GLOBAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #0866D9;
+    --primary-dark: #0754B5;
+    --background-blue: #4169F1;
+    --white: #FFFFFF;
+    --text-dark: #252B36;
+    --text-light: #777F8C;
+    --border: #DDE2EA;
+    --success: #16A34A;
+    --danger: #DC2626;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background-blue);
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+
+/* 2. BACK TO HOME LINK */
+
+.back-home {
+    position: absolute;
+    top: 25px;
+    left: 35px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.back-home:hover {
+    transform: translateX(-4px);
+}
+
+
+/* 3. MAIN AUTHENTICATION CONTAINER */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 75px 25px 40px;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 30px;
+}
+
+
+/* 4. AUTHENTICATION CARDS */
+
+.auth-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 32px;
+    width: 100%;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.auth-card:hover {
+    transform: translateY(-3px);
+}
+
+
+/* 5. FORM HEADINGS */
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.auth-logo {
+    width: 43px;
+    height: 43px;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EAF2FF;
+    color: var(--primary);
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.auth-heading h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 7px;
+}
+
+.auth-heading p {
+    color: var(--text-light);
+    font-size: 12px;
+}
+
+
+/* 6. FORM GROUPS */
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 7px;
+}
+
+
+/* 7. INPUT FIELDS */
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper > i {
+    position: absolute;
+    left: 13px;
+    color: #929BA8;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.input-wrapper input,
+.input-wrapper select {
+    width: 100%;
+    height: 43px;
+    padding: 0 40px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+    background: var(--white);
+    color: var(--text-dark);
+    font-family: inherit;
+    font-size: 12px;
+    transition: 0.3s ease;
+}
+
+.input-wrapper input::placeholder {
+    color: #A0A7B1;
+}
+
+.input-wrapper select {
+    appearance: none;
+    cursor: pointer;
+    color: var(--text-light);
+}
+
+.input-wrapper input:focus,
+.input-wrapper select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(8, 102, 217, 0.10);
+}
+
+
+/* 8. PASSWORD VISIBILITY BUTTON */
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #929BA8;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.password-toggle:hover {
+    color: var(--primary);
+}
+
+
+/* 9. FORGOT PASSWORD */
+
+.forgot-password {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -7px;
+    margin-bottom: 20px;
+}
+
+.forgot-password a {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+
+/* 10. MAIN AUTHENTICATION BUTTON */
+
+.auth-button {
+    width: 100%;
+    height: 44px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s ease;
+}
+
+.auth-button:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 5px 15px rgba(8, 102, 217, 0.2);
+}
+
+.auth-button:active {
+    transform: scale(0.98);
+}
+
+.auth-button:disabled {
+    cursor: wait;
+    opacity: 0.75;
+}
+
+
+/* 11. FORM MESSAGES */
+
+.form-message {
+    text-align: center;
+    font-size: 11px;
+    margin-top: 10px;
+    min-height: 15px;
+}
+
+.form-message.success {
+    color: var(--success);
+}
+
+.form-message.error {
+    color: var(--danger);
+}
+
+.form-message.info {
+    color: var(--text-light);
+}
+
+.demo-notice {
+    margin: -10px 0 18px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #FFF7ED;
+    color: #9A3412;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* 12. SWITCH BETWEEN LOGIN AND SIGNUP */
+
+.switch-account {
+    text-align: center;
+    margin-top: 17px;
+    font-size: 11px;
+    color: var(--text-light);
+}
+
+.switch-account a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.switch-account a:hover {
+    text-decoration: underline;
+}
+
+
+/* 13. DIVIDER */
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: #929BA8;
+    font-size: 11px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+
+/* 14. GOOGLE BUTTON */
+
+.google-button {
+    width: 100%;
+    height: 43px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: #555D69;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: 0.3s ease;
+}
+
+.google-button:hover {
+    background: #F8FAFC;
+    border-color: #AAB4C2;
+}
+
+.google-icon {
+    font-size: 19px;
+    font-weight: 800;
+    background: conic-gradient(
+        from -45deg,
+        #4285F4 0deg 90deg,
+        #34A853 90deg 180deg,
+        #FBBC05 180deg 270deg,
+        #EA4335 270deg 360deg
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+
+/* 15. TABLET RESPONSIVENESS */
+
+@media (max-width: 850px) {
+
+    .auth-wrapper {
+        max-width: 650px;
+        gap: 20px;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .auth-heading h2 {
+        font-size: 20px;
+    }
+
+}
+
+
+/* 16. MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+
+    .auth-container {
+        padding: 85px 20px 40px;
+        align-items: flex-start;
+    }
+
+    .auth-wrapper {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+        gap: 25px;
+    }
+
+    .auth-card {
+        padding: 30px 25px;
+    }
+
+    .back-home {
+        top: 25px;
+        left: 20px;
+    }
+
+}
+
+
+/* 17. SMALL MOBILE SCREENS */
+
+@media (max-width: 380px) {
+
+    .auth-card {
+        padding: 25px 18px;
+    }
+
+    .auth-heading h2 {
+        font-size: 20px;
+    }
+
+    .input-wrapper input,
+    .input-wrapper select {
+        font-size: 11px;
+    }
+
+}

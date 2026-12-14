@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile | Campus Gig</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">Campus<span>Gig</span></a>
+        <div class="nav-buttons">
+            <a class="btn-login" href="login.html">Sign in</a>
+            <a class="button button-primary" href="index.html">Home</a>
+        </div>
+    </header>
+    <div class="dashboard-layout">
+        <aside class="sidebar" aria-label="Student navigation">
+            <p class="sidebar-label">STUDENT MENU</p>
+            <nav class="sidebar-nav">
+                <a class="nav-link" href="student-dashboard.html">Dashboard</a>
+                <a class="nav-link" href="browse-gigs.html">Browse gigs</a>
+                <a class="nav-link" href="my-applications.html">My applications</a>
+                <a class="nav-link active" href="student-profile.html" aria-current="page">My profile</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="demo-notice">Your profile is saved to your Campus Gig account.</div>
+            <section class="page-heading">
+                <p class="eyebrow">STUDENT DETAILS</p>
+                <h1>My profile</h1>
+                <p class="muted-text">Keep your study and contact details ready for employers.</p>
+            </section>
+            <section class="page-panel">
+                <h2>Profile information</h2>
+                <form id="profileForm">
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="fullName">Full name</label>
+                            <input id="fullName" name="full_name" type="text" value="Amina Wanjiku" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="email">Email address</label>
+                            <input id="email" name="email" type="email" value="amina@example.com" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="phone">Phone number</label>
+                            <input id="phone" name="phone" type="tel" value="0712 345 678">
+                        </div>
+                        <div class="form-field">
+                            <label for="course">Course / major</label>
+                            <input id="course" name="major" type="text" value="Computer Science" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="studyYear">Year of study</label>
+                            <select id="studyYear" name="year_of_study">
+                                <option value="1">Year 1</option>
+                                <option value="2" selected>Year 2</option>
+                                <option value="3">Year 3</option>
+                                <option value="4">Year 4</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="resume">Resume link</label>
+                            <input id="resume" name="resume_link" type="url" placeholder="https://example.com/my-resume">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="button button-primary" type="submit">Save changes</button>
+                        <a class="button button-secondary" href="student-dashboard.html">Cancel</a>
+                    </div>
+                    <p class="form-message" aria-live="polite"></p>
+                </form>
+            </section>
+            <footer class="page-footer">
+                <p>Campus Gig · Student section</p>
+                <a href="student-dashboard.html">Back to dashboard</a>
+            </footer>
+        </main>
+    </div>
+    <script src="portal.js"></script>
+    <script src="auth.js"></script>
+    <script src="gigs.js"></script>
+</body>
+</html>

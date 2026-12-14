@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Campus Gig</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">Campus<span>Gig</span></a>
+        <div class="nav-buttons"><a class="btn-login" href="login.html">Sign in</a><a class="button button-primary" href="index.html">Home</a></div>
+    </header>
+    <div class="dashboard-layout">
+        <aside class="sidebar" aria-label="Administrator navigation">
+            <p class="sidebar-label">ADMIN MENU</p>
+            <nav class="sidebar-nav">
+                <a class="nav-link active" href="admin-dashboard.html" aria-current="page">Dashboard</a>
+                <a class="nav-link" href="manage-users.html">Manage users</a>
+                <a class="nav-link" href="manage-all-gigs.html">Manage gigs</a>
+                <a class="nav-link" href="system-activities.html">Activities</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="demo-notice">System totals and activity are loaded from the database.</div>
+            <section class="welcome-section">
+                <div><p class="eyebrow">ADMINISTRATION</p><h1>System dashboard</h1><p class="muted-text">A live summary of users, gigs and applications.</p></div>
+                <a class="button button-secondary" href="system-activities.html">View activity</a>
+            </section>
+            <section class="summary-grid" aria-label="System summary">
+                <article class="summary-card"><p class="summary-label">Registered users</p><p class="summary-value">24</p></article>
+                <article class="summary-card"><p class="summary-label">Posted gigs</p><p class="summary-value">12</p></article>
+                <article class="summary-card"><p class="summary-label">Applications</p><p class="summary-value">38</p></article>
+            </section>
+            <section class="content-section">
+                <div class="section-heading"><div><p class="eyebrow">ADMIN TOOLS</p><h2>Manage the platform</h2></div></div>
+                <div class="summary-grid">
+                    <article class="page-panel">
+                        <h2>Users</h2>
+                        <p class="muted-text">Review student, employer and administrator accounts.</p>
+                        <div class="form-actions"><a class="button button-primary" href="manage-users.html">Manage users</a></div>
+                    </article>
+                    <article class="page-panel">
+                        <h2>Gigs</h2>
+                        <p class="muted-text">Review gig listings and their categories and payments.</p>
+                        <div class="form-actions"><a class="button button-primary" href="manage-all-gigs.html">Manage gigs</a></div>
+                    </article>
+                    <article class="page-panel">
+                        <h2>Activities</h2>
+                        <p class="muted-text">View example events related to users, gigs and applications.</p>
+                        <div class="form-actions"><a class="button button-primary" href="system-activities.html">Monitor activities</a></div>
+                    </article>
+                </div>
+            </section>
+            <section class="page-panel">
+                <h2>Recent activity</h2>
+                <div class="activity-list">
+                    <article class="activity-item"><p>Loading recent system activity...</p></article>
+                </div>
+            </section>
+            <footer class="page-footer"><p>Campus Gig · Admin section</p><a href="index.html">Return to home</a></footer>
+        </main>
+    </div>
+    <script src="auth.js"></script>
+    <script src="gigs.js"></script>
+</body>
+</html>

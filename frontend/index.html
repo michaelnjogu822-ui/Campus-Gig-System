@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Gig|Find Gigs. Earn. Grow.</title>
+    <meta name="description"
+    content="Campus gig connects university students with flexible jobs,freelance opportunities and paid errands.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="header">
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">
+                    <i class="fa-solid fa-bolt"></i>
+                </span>
+                Campus<span>Gig</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#categories">Explore Gigs</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#about">About Us</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="login.html" class="btn-login">Log In</a>
+                <a href="login.html#signup" class="btn btn-primary">Get Started</a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="container hero-container">
+
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    <i class="fa-solid fa-star"></i>
+                    Opportunities Made for Comrades
+                </div>
+
+                <h1>
+                    Your Skills.<br>
+                    Your Hustle.<br>
+                    <span>Your Earnings.</span>
+                </h1>
+
+                <p>
+                    Find flexible gigs, earn extra income and gain real-world
+                    experience while studying. Your next opportunity is just
+                    a few clicks away.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="login.html#signup" class="btn btn-primary btn-large">
+                        Find a Gig
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="#how-it-works" class="btn btn-outline btn-large">
+                        Learn More
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+
+                    <div class="trust-avatars">
+                        <span><i class="fa-solid fa-user"></i></span>
+                        <span><i class="fa-solid fa-user"></i></span>
+                        <span><i class="fa-solid fa-user"></i></span>
+                    </div>
+
+                    <p>
+                        <strong>Built for comrades</strong><br>
+                        Turning skills into opportunities.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Hero visual card -->
+
+            <div class="hero-visual">
+
+                <div class="hero-circle"></div>
+
+                <div class="floating-card card-top">
+                    <div class="floating-icon green">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+
+                    <div>
+                        <small>Earn while studying</small>
+                        <h4>Make it count!</h4>
+                    </div>
+                </div>
+
+
+                <div class="main-hero-card">
+
+                    <div class="hero-card-header">
+                        <div>
+                            <span class="small-label">OPPORTUNITY OF THE DAY</span>
+                            <h3>Available Gigs</h3>
+                        </div>
+
+                        <span class="online-indicator">
+                            <span></span> Live
+                        </span>
+                    </div>
+
+                    <div class="mini-gig">
+
+                        <div class="gig-icon purple">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+
+                        <div class="gig-details">
+                            <h4>Website Design</h4>
+                            <p>Freelance · Remote</p>
+                        </div>
+
+                        <strong>KSh 3,000</strong>
+
+                    </div>
+
+
+                    <div class="mini-gig">
+
+                        <div class="gig-icon orange">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+
+                        <div class="gig-details">
+                            <h4>Delivery Assistant</h4>
+                            <p>Part-time · Campus</p>
+                        </div>
+
+                        <strong>KSh 500</strong>
+
+                    </div>
+
+
+                    <div class="mini-gig">
+
+                        <div class="gig-icon blue">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+
+                        <div class="gig-details">
+                            <h4>Private Tutoring</h4>
+                            <p>Flexible · On-site</p>
+                        </div>
+
+                        <strong>KSh 1,000</strong>
+
+                    </div>
+
+
+                    <a href="#categories" class="view-gigs">
+                        Explore opportunities
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="floating-card card-bottom">
+
+                    <div class="success-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <div>
+                        <small>New opportunity</small>
+                        <h4>Start earning today!</h4>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <section class="stats-section">
+
+        <div class="container stats-container">
+
+            <div class="stat-item">
+                <h2>Flexible</h2>
+                <p>Work around your studies</p>
+            </div>
+
+            <div class="stat-item">
+                <h2>Local</h2>
+                <p>Opportunities within your community</p>
+            </div>
+
+            <div class="stat-item">
+                <h2>Practical</h2>
+                <p>Build skills through real work</p>
+            </div>
+
+            <div class="stat-item">
+                <h2>Accessible</h2>
+                <p>Opportunities for different skills</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+
+    <section class="categories section-padding" id="categories">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span class="section-tag">EXPLORE OPPORTUNITIES</span>
+
+                <h2>Find a gig that works for you</h2>
+
+                <p>
+                    Whether you are good with technology, enjoy helping people
+                    or simply want to earn some extra money, there is something
+                    for you.
+                </p>
+
+            </div>
+
+
+            <div class="category-grid">
+
+                <a href="login.html" class="category-card">
+
+                    <div class="category-icon purple">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+
+                    <h3>Digital & Freelance</h3>
+
+                    <p>Web design, graphic design, writing and online tasks.</p>
+
+                    <span>Explore gigs <i class="fa-solid fa-arrow-right"></i></span>
+
+                </a>
+
+
+                <a href="login.html" class="category-card">
+
+                    <div class="category-icon orange">
+                        <i class="fa-solid fa-person-walking"></i>
+                    </div>
+
+                    <h3>Errands & Deliveries</h3>
+
+                    <p>Shopping, package delivery and everyday assistance.</p>
+
+                    <span>Explore gigs <i class="fa-solid fa-arrow-right"></i></span>
+
+                </a>
+
+
+                <a href="login.html" class="category-card">
+
+                    <div class="category-icon blue">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <h3>Tutoring & Academics</h3>
+
+                    <p>Help other students learn and understand different subjects.</p>
+
+                    <span>Explore gigs <i class="fa-solid fa-arrow-right"></i></span>
+
+                </a>
+
+
+                <a href="login.html" class="category-card">
+
+                    <div class="category-icon green">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+
+                    <h3>Creative & Media</h3>
+
+                    <p>Photography, videography, editing and content creation.</p>
+
+                    <span>Explore gigs <i class="fa-solid fa-arrow-right"></i></span>
+
+                </a>
+
+
+                <a href="login.html" class="category-card">
+
+                    <div class="category-icon pink">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+
+                    <h3>Events & Hospitality</h3>
+
+                    <p>Event assistance, ushering and hospitality services.</p>
+
+                    <span>Explore gigs <i class="fa-solid fa-arrow-right"></i></span>
+
+                </a>
+
+
+                <a href="login.html" class="category-card">
+
+                    <div class="category-icon yellow">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+
+                    <h3>Other Opportunities</h3>
+
+                    <p>Discover different short-term jobs and campus tasks.</p>
+
+                    <span>Explore gigs <i class="fa-solid fa-arrow-right"></i></span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+
+    <section class="how-it-works section-padding" id="how-it-works">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <span class="section-tag">SIMPLE PROCESS</span>
+
+                <h2>How Campus Gig works</h2>
+
+                <p>
+                    Getting started is simple. Follow three easy steps
+                    to connect with opportunities.
+                </p>
+
+            </div>
+
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+
+                    <div class="step-number">01</div>
+
+                    <div class="step-icon">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+
+                    <h3>Create an Account</h3>
+
+                    <p>
+                        Sign up as a student or employer and create your
+                        profile on the platform.
+                    </p>
+
+                </div>
+
+
+                <div class="step-card">
+
+                    <div class="step-number">02</div>
+
+                    <div class="step-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+
+                    <h3>Find Opportunities</h3>
+
+                    <p>
+                        Browse available gigs, check their requirements
+                        and apply for opportunities that interest you.
+                    </p>
+
+                </div>
+
+
+                <div class="step-card">
+
+                    <div class="step-number">03</div>
+
+                    <div class="step-icon">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                    </div>
+
+                    <h3>Work & Earn</h3>
+
+                    <p>
+                        Connect with employers, complete your assigned
+                        tasks and earn money while gaining experience.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT / CTA -->
+
+    <section class="about-section section-padding" id="about">
+
+        <div class="container">
+
+            <div class="about-container">
+
+                <div class="about-content">
+
+                    <span class="section-tag">WHY CAMPUS GIG?</span>
+
+                    <h2>More than just a way to make money.</h2>
+
+                    <p>
+                        We believe students have valuable skills and talents
+                        that deserve opportunities. Campus Gig helps connect
+                        those skills with people and businesses that need them.
+                    </p>
+
+                    <ul class="about-list">
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Earn extra income while studying.
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Gain practical working experience.
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Connect with employers and clients.
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Discover opportunities that match your skills.
+                        </li>
+
+                    </ul>
+
+                    <a href="login.html#signup" class="btn btn-primary btn-large">
+                        Join Campus Gig
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="about-visual">
+
+                    <div class="about-visual-card">
+
+                        <div class="about-visual-icon">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+
+                        <h3>Your potential deserves an opportunity.</h3>
+
+                        <p>
+                            Start small. Build experience. Grow your future.
+                        </p>
+
+                        <div class="about-decoration">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL CTA -->
+
+    <section class="final-cta">
+
+        <div class="container final-cta-content">
+
+            <h2>Ready to turn your skills into income?</h2>
+
+            <p>
+                Join Campus Gig and discover opportunities waiting for you.
+            </p>
+
+            <a href="login.html#signup" class="btn btn-white btn-large">
+                Get Started Today
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div class="footer-brand">
+
+                    <a href="index.html" class="logo footer-logo">
+                        <span class="logo-icon">
+                            <i class="fa-solid fa-bolt"></i>
+                        </span>
+                        Campus<span>Gig</span>
+                    </a>
+
+                    <p>
+                        Connecting student talent with opportunities.
+                        Helping students earn, learn and grow.
+                    </p>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h4>Platform</h4>
+
+                    <a href="#categories">Explore Gigs</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="login.html#signup">Create Account</a>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h4>Account</h4>
+
+                    <a href="login.html">Log In</a>
+                    <a href="login.html#signup">Register</a>
+
+                </div>
+
+
+                <div class="footer-links">
+
+                    <h4>Contact</h4>
+
+                    <a href="mailto:info@campusgig.com">Email Us</a>
+                    <a href="#about">About Campus Gig</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; 2026 Campus Gig. All rights reserved.
+                </p>
+
+                <p>
+                    Built to empower student opportunities.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Main JavaScript -->
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

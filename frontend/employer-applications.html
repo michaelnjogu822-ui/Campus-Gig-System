@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Applications | Campus Gig</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">Campus<span>Gig</span></a>
+        <div class="nav-buttons"><a class="btn-login" href="login.html">Sign in</a><a class="button button-primary" href="index.html">Home</a></div>
+    </header>
+    <div class="dashboard-layout">
+        <aside class="sidebar" aria-label="Employer navigation">
+            <p class="sidebar-label">EMPLOYER MENU</p>
+            <nav class="sidebar-nav">
+                <a class="nav-link" href="employer-dashboard.html">Dashboard</a>
+                <a class="nav-link" href="post-gig.html">Post a gig</a>
+                <a class="nav-link" href="manage-gigs.html">Manage gigs</a>
+                <a class="nav-link active" href="employer-applications.html" aria-current="page">Applications</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="demo-notice">Applications for your posted gigs are loaded from the database.</div>
+            <section class="page-heading">
+                <p class="eyebrow">REVIEW STUDENTS</p>
+                <h1>Student applications</h1>
+                <p class="muted-text">Applications are associated with your posted gigs.</p>
+            </section>
+            <section class="page-panel">
+                <div class="filter-row">
+                    <label for="applicantSearch">Search applications</label>
+                    <input id="applicantSearch" type="search" placeholder="Search student, gig or status" data-filter-target="employerApplicationRows">
+                </div>
+                <p class="empty-state" data-no-results hidden>No applications match that search.</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th scope="col">Student</th><th scope="col">Course</th><th scope="col">Gig</th><th scope="col">Applied</th><th scope="col">Status</th></tr></thead>
+                        <tbody id="employerApplicationRows"></tbody>
+                    </table>
+                </div>
+            </section>
+            <footer class="page-footer"><p>Campus Gig · Employer section</p><a href="manage-gigs.html">Manage gigs</a></footer>
+        </main>
+    </div>
+    <script src="portal.js"></script>
+    <script src="auth.js"></script>
+    <script src="gigs.js"></script>
+</body>
+</html>

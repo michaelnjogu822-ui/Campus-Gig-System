@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Gigs | Campus Gig</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">Campus<span>Gig</span></a>
+        <div class="nav-buttons"><a class="btn-login" href="login.html">Sign in</a><a class="button button-primary" href="index.html">Home</a></div>
+    </header>
+    <div class="dashboard-layout">
+        <aside class="sidebar" aria-label="Employer navigation">
+            <p class="sidebar-label">EMPLOYER MENU</p>
+            <nav class="sidebar-nav">
+                <a class="nav-link" href="employer-dashboard.html">Dashboard</a>
+                <a class="nav-link" href="post-gig.html">Post a gig</a>
+                <a class="nav-link active" href="manage-gigs.html" aria-current="page">Manage gigs</a>
+                <a class="nav-link" href="employer-applications.html">Applications</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="demo-notice">Your posted gigs are loaded from the database.</div>
+            <section class="welcome-section">
+                <div><p class="eyebrow">YOUR POSTS</p><h1>Manage posted gigs</h1><p class="muted-text">Review the opportunities posted by your account.</p></div>
+                <a class="button button-primary" href="post-gig.html">Post a gig</a>
+            </section>
+            <section class="page-panel">
+                <div class="filter-row">
+                    <label for="gigSearch">Search your gigs</label>
+                    <input id="gigSearch" type="search" placeholder="Search title or category" data-filter-target="employerGigRows">
+                </div>
+                <p class="empty-state" data-no-results hidden>No gigs match that search.</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th scope="col">Gig</th><th scope="col">Category</th><th scope="col">Location</th><th scope="col">Payment</th><th scope="col">Posted</th><th scope="col">Applications</th><th scope="col">Actions</th></tr></thead>
+                        <tbody id="employerGigRows"></tbody>
+                    </table>
+                </div>
+            </section>
+            <footer class="page-footer"><p>Campus Gig · Employer section</p><a href="employer-dashboard.html">Back to dashboard</a></footer>
+        </main>
+    </div>
+    <script src="portal.js"></script>
+    <script src="auth.js"></script>
+    <script src="gigs.js"></script>
+</body>
+</html>

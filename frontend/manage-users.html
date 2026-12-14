@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users | Campus Gig</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">Campus<span>Gig</span></a>
+        <div class="nav-buttons"><a class="btn-login" href="login.html">Sign in</a><a class="button button-primary" href="index.html">Home</a></div>
+    </header>
+    <div class="dashboard-layout">
+        <aside class="sidebar" aria-label="Administrator navigation">
+            <p class="sidebar-label">ADMIN MENU</p>
+            <nav class="sidebar-nav">
+                <a class="nav-link" href="admin-dashboard.html">Dashboard</a>
+                <a class="nav-link active" href="manage-users.html" aria-current="page">Manage users</a>
+                <a class="nav-link" href="manage-all-gigs.html">Manage gigs</a>
+                <a class="nav-link" href="system-activities.html">Activities</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="demo-notice">Registered user accounts are loaded from the database.</div>
+            <section class="page-heading">
+                <p class="eyebrow">ADMINISTRATION</p>
+                <h1>Manage users</h1>
+                <p class="muted-text">Review account details and user roles.</p>
+            </section>
+            <section class="page-panel">
+                <div class="filter-row">
+                    <label for="userSearch">Search users</label>
+                    <input id="userSearch" type="search" placeholder="Search username, email or role" data-filter-target="userRows">
+                </div>
+                <p class="empty-state" data-no-results hidden>No users match that search.</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th scope="col">Username</th><th scope="col">Email</th><th scope="col">Phone</th><th scope="col">Role</th><th scope="col">Joined</th></tr></thead>
+                        <tbody id="userRows">
+                            <tr data-filter-item><td>john_doe</td><td>john.doe@gmail.com</td><td>0712 345 678</td><td>Student</td><td>1 Nov 2026</td></tr>
+                            <tr data-filter-item><td>jane_smith</td><td>jane.smith@gmail.com</td><td>0798 765 432</td><td>Student</td><td>3 Nov 2026</td></tr>
+                            <tr data-filter-item><td>glen_kimathi</td><td>glen.kimathi@gmail.com</td><td>0726 125 421</td><td>Employer</td><td>5 Nov 2026</td></tr>
+                            <tr data-filter-item><td>michael_njogu</td><td>michael.njogu@gmail.com</td><td>0734 567 890</td><td>Admin</td><td>8 Nov 2026</td></tr>
+                            <tr data-filter-item><td>alice_wambui</td><td>alice.wambui@gmail.com</td><td>0767 890 123</td><td>Student</td><td>12 Nov 2026</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <footer class="page-footer"><p>Campus Gig · Admin section</p><a href="admin-dashboard.html">Back to dashboard</a></footer>
+        </main>
+    </div>
+    <script src="portal.js"></script>
+    <script src="auth.js"></script>
+    <script src="gigs.js"></script>
+    <script src="gigs.js"></script>
+</body>
+</html>

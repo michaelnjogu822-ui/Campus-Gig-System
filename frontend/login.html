@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Campus Gig</title>
+
+    <meta name="description"
+        content="Login or create your Campus Gig account to discover opportunities.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Authentication CSS -->
+    <link rel="stylesheet" href="auth.css">
+
+</head>
+
+<body>
+
+    <!-- BACK TO HOME -->
+
+    <a href="index.html" class="back-home">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Home
+    </a>
+
+
+    <!-- AUTHENTICATION CONTAINER -->
+
+    <main class="auth-container">
+
+        <div class="auth-wrapper">
+
+
+            <!-- ================= LOGIN FORM ================= -->
+
+            <section class="auth-card login-card" id="login">
+
+                <div class="auth-heading">
+
+                    <div class="auth-logo">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+
+                    <h2>Welcome Back!</h2>
+
+                    <p>Login to continue using Campus Gig.</p>
+
+                </div>
+
+                <p class="demo-notice">Sign in with your registered Campus Gig account.</p>
+
+                <form id="loginForm">
+
+                    <!-- Email -->
+
+                    <div class="form-group">
+
+                        <label for="loginEmail">Email Address</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-regular fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                name="email"
+                                placeholder="Enter your email"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Password -->
+
+                    <div class="form-group">
+
+                        <label for="loginPassword">Password</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                name="password"
+                                placeholder="Enter your password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="loginPassword"
+                                aria-label="Show password">
+
+                                <i class="fa-regular fa-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Forgot Password -->
+
+                    <div class="forgot-password">
+
+                        <a href="#" id="forgotPassword">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <!-- Login Button -->
+
+                    <button type="submit" class="auth-button">
+
+                        Login
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+
+                    <!-- Login Message -->
+
+                    <p class="form-message" id="loginMessage" aria-live="polite"></p>
+
+
+                    <!-- Switch Account -->
+
+                    <div class="switch-account">
+
+                        Don't have an account?
+
+                        <a href="#signup" id="showSignup">
+                            Sign up
+                        </a>
+
+                    </div>
+
+
+                    <!-- Divider -->
+
+                    <div class="divider">
+
+                        <span>Or continue with</span>
+
+                    </div>
+
+
+                    <!-- Google Login -->
+
+                    <button type="button" class="google-button">
+
+                        <span class="google-icon">G</span>
+
+                        Continue with Google
+
+                    </button>
+
+                </form>
+
+            </section>
+
+
+
+            <!-- ================= SIGNUP FORM ================= -->
+
+            <section class="auth-card signup-card" id="signup">
+
+                <div class="auth-heading">
+
+                    <div class="auth-logo">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+
+                    <h2>Create Account</h2>
+
+                    <p>Join Campus Gig and discover opportunities.</p>
+
+                </div>
+
+
+                <form id="signupForm">
+
+
+                    <!-- Username -->
+
+                    <div class="form-group">
+
+                        <label for="signupUsername">Username</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-regular fa-user"></i>
+
+                            <input
+                                type="text"
+                                id="signupUsername"
+                                name="username"
+                                placeholder="Choose a username"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Email -->
+
+                    <div class="form-group">
+
+                        <label for="signupEmail">Email Address</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-regular fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="signupEmail"
+                                name="email"
+                                placeholder="Enter your email"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Account Type -->
+
+                    <div class="form-group">
+
+                        <label for="accountType">Account Type</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-users"></i>
+
+                            <select id="accountType" name="role" required>
+
+                                <option value="">Select account type</option>
+
+                                <option value="student">Student</option>
+
+                                <option value="employer">Employer</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Password -->
+
+                    <div class="form-group">
+
+                        <label for="signupPassword">Create Password</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="signupPassword"
+                                name="password"
+                                placeholder="Create a password"
+                                minlength="8"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="signupPassword"
+                                aria-label="Show password">
+
+                                <i class="fa-regular fa-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Confirm Password -->
+
+                    <div class="form-group">
+
+                        <label for="confirmPassword">Confirm Password</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Confirm your password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="confirmPassword"
+                                aria-label="Show password">
+
+                                <i class="fa-regular fa-eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Signup Button -->
+
+                    <button type="submit" class="auth-button">
+
+                        Create Account
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+
+                    <!-- Signup Message -->
+
+                    <p class="form-message" id="signupMessage" aria-live="polite"></p>
+
+
+                    <!-- Switch Account -->
+
+                    <div class="switch-account">
+
+                        Already have an account?
+
+                        <a href="#login" id="showLogin">
+                            Login
+                        </a>
+
+                    </div>
+
+
+                    <!-- Divider -->
+
+                    <div class="divider">
+
+                        <span>Or continue with</span>
+
+                    </div>
+
+
+                    <!-- Google Signup -->
+
+                    <button type="button" class="google-button">
+
+                        <span class="google-icon">G</span>
+
+                        Sign up with Google
+
+                    </button>
+
+                </form>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- Authentication JavaScript -->
+    <script src="auth.js"></script>
+
+</body>
+
+</html>

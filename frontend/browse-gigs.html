@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Gigs | Campus Gig</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">Campus<span>Gig</span></a>
+        <div class="nav-buttons">
+            <a class="btn-login" href="login.html">Sign in</a>
+            <a class="button button-primary" href="index.html">Home</a>
+        </div>
+    </header>
+    <div class="dashboard-layout">
+        <aside class="sidebar" aria-label="Student navigation">
+            <p class="sidebar-label">STUDENT MENU</p>
+            <nav class="sidebar-nav">
+                <a class="nav-link" href="student-dashboard.html">Dashboard</a>
+                <a class="nav-link active" href="browse-gigs.html" aria-current="page">Browse gigs</a>
+                <a class="nav-link" href="my-applications.html">My applications</a>
+                <a class="nav-link" href="student-profile.html">My profile</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="demo-notice">Browse opportunities posted by Campus Gig employers.</div>
+            <section class="page-heading">
+                <p class="eyebrow">OPPORTUNITIES</p>
+                <h1>Browse available gigs</h1>
+                <p class="muted-text">Find short-term work that fits around your studies.</p>
+            </section>
+            <section class="page-panel" aria-label="Search gigs">
+                <div class="filter-row">
+                    <label for="gigSearch">Search by title, category or location</label>
+                    <input id="gigSearch" type="search" placeholder="For example, tutoring or Nairobi" data-filter-target="gigList">
+                </div>
+                <p class="empty-state" data-no-results hidden>No gigs match that search.</p>
+            </section>
+            <section class="gig-list" id="gigList" aria-label="Available gigs"></section>
+            <footer class="page-footer">
+                <p>Campus Gig · Student section</p>
+                <a href="student-dashboard.html">Back to dashboard</a>
+            </footer>
+        </main>
+    </div>
+    <script src="portal.js"></script>
+    <script src="auth.js"></script>
+    <script src="gigs.js"></script>
+</body>
+</html>

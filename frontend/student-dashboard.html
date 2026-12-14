@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student dashboard for Campus Gig.">
+    <title>Student Dashboard | Campus Gig</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">Campus<span>Gig</span></a>
+        <div class="nav-buttons">
+            <a class="btn-login" href="login.html">Sign in</a>
+            <a class="button button-primary" href="index.html">Home</a>
+        </div>
+    </header>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar" aria-label="Student navigation">
+            <p class="sidebar-label">STUDENT MENU</p>
+            <nav class="sidebar-nav">
+                <a class="nav-link active" href="student-dashboard.html" aria-current="page">Dashboard</a>
+                <a class="nav-link" href="browse-gigs.html">Browse gigs</a>
+                <a class="nav-link" href="my-applications.html">My applications</a>
+                <a class="nav-link" href="student-profile.html">My profile</a>
+            </nav>
+        </aside>
+
+        <main class="main-content" id="dashboard">
+            <div class="demo-notice">Your dashboard is connected to Campus Gig data.</div>
+
+            <section class="welcome-section" aria-labelledby="welcome-heading">
+                <div>
+                    <p class="eyebrow">STUDENT DASHBOARD</p>
+                    <h1 id="welcome-heading">Welcome back, Amina</h1>
+                    <p class="muted-text">Here is a quick look at your Campus Gig activity.</p>
+                </div>
+                <a class="button button-primary" href="browse-gigs.html">Find a gig</a>
+            </section>
+
+            <section class="summary-grid" aria-label="Application summary">
+                <article class="summary-card">
+                    <p class="summary-label">Applications sent</p>
+                    <p class="summary-value">4</p>
+                </article>
+                <article class="summary-card">
+                    <p class="summary-label">Awaiting response</p>
+                    <p class="summary-value">2</p>
+                </article>
+                <article class="summary-card">
+                    <p class="summary-label">Profile</p>
+                    <p class="summary-value summary-status">Needs updating</p>
+                </article>
+            </section>
+
+            <section class="content-section" id="available-gigs" aria-labelledby="gigs-heading">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">OPPORTUNITIES</p>
+                        <h2 id="gigs-heading">Gigs you might like</h2>
+                    </div>
+                    <span class="section-note">Live listings</span>
+                </div>
+
+                <div class="gig-list">
+                    <article class="gig-card">
+                        <div class="gig-heading">
+                            <div>
+                                <p class="gig-category">Tutoring</p>
+                                <h3>Mathematics Tutor</h3>
+                            </div>
+                            <p class="gig-pay">KSh 500 <span>/ session</span></p>
+                        </div>
+                        <p class="gig-description">Help a Form Four student revise algebra and basic calculus.</p>
+                        <p class="gig-location">Westlands, Nairobi · Part-time</p>
+                    </article>
+
+                    <article class="gig-card">
+                        <div class="gig-heading">
+                            <div>
+                                <p class="gig-category">Event Management</p>
+                                <h3>Campus Event Assistant</h3>
+                            </div>
+                            <p class="gig-pay">KSh 1,500 <span>/ day</span></p>
+                        </div>
+                        <p class="gig-description">Assist with guest registration at a student careers event.</p>
+                        <p class="gig-location">Kenyatta University · One day</p>
+                    </article>
+
+                    <article class="gig-card">
+                        <div class="gig-heading">
+                            <div>
+                                <p class="gig-category">Graphic Design</p>
+                                <h3>Social Media Poster Design</h3>
+                            </div>
+                            <p class="gig-pay">KSh 800 <span>/ task</span></p>
+                        </div>
+                        <p class="gig-description">Create two simple promotional posters for a local student group.</p>
+                        <p class="gig-location">Remote · Short-term</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="content-section" id="applications" aria-labelledby="applications-heading">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR ACTIVITY</p>
+                        <h2 id="applications-heading">Recent applications</h2>
+                    </div>
+                    <span class="section-note">Live statuses</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Gig</th>
+                                <th scope="col">Applied</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Math Tutoring</td>
+                                <td>2 Dec 2026</td>
+                                <td><span class="status status-pending">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>Event Assistant</td>
+                                <td>28 Nov 2026</td>
+                                <td><span class="status status-accepted">Accepted</span></td>
+                            </tr>
+                            <tr>
+                                <td>Content Writing</td>
+                                <td>24 Nov 2026</td>
+                                <td><span class="status status-rejected">Rejected</span></td>
+                            </tr>
+                            <tr>
+                                <td>Poster Design</td>
+                                <td>20 Nov 2026</td>
+                                <td><span class="status status-pending">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="content-section profile-section" id="profile" aria-labelledby="profile-heading">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR DETAILS</p>
+                        <h2 id="profile-heading">Student profile</h2>
+                    </div>
+                </div>
+                <div class="profile-card">
+                    <div>
+                        <p class="profile-label">Name</p>
+                        <p>Amina Wanjiku</p>
+                    </div>
+                    <div>
+                        <p class="profile-label">Course</p>
+                        <p>Computer Science</p>
+                    </div>
+                    <div>
+                        <p class="profile-label">Year of study</p>
+                        <p>Year 2</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                <p>Campus Gig · Student dashboard</p>
+                <a href="index.html">Return to home</a>
+            </footer>
+        </main>
+    </div>
+    <script src="auth.js"></script>
+    <script src="gigs.js"></script>
+</body>
+</html>

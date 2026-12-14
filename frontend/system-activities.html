@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Activities | Campus Gig</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">Campus<span>Gig</span></a>
+        <div class="nav-buttons"><a class="btn-login" href="login.html">Sign in</a><a class="button button-primary" href="index.html">Home</a></div>
+    </header>
+    <div class="dashboard-layout">
+        <aside class="sidebar" aria-label="Administrator navigation">
+            <p class="sidebar-label">ADMIN MENU</p>
+            <nav class="sidebar-nav">
+                <a class="nav-link" href="admin-dashboard.html">Dashboard</a>
+                <a class="nav-link" href="manage-users.html">Manage users</a>
+                <a class="nav-link" href="manage-all-gigs.html">Manage gigs</a>
+                <a class="nav-link active" href="system-activities.html" aria-current="page">Activities</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="demo-notice">Recent account, gig, and application activity is shown from database records.</div>
+            <section class="page-heading">
+                <p class="eyebrow">ADMINISTRATION</p>
+                <h1>System activities</h1>
+                <p class="muted-text">Example events based on users, gigs and applications.</p>
+            </section>
+            <section class="page-panel">
+                <div class="activity-list">
+                    <article class="activity-item">
+                        <p><strong>Application received:</strong> Amina Wanjiku applied for Mathematics Tutor.</p>
+                        <time datetime="2026-12-02T10:15">2 Dec 2026 · 10:15</time>
+                    </article>
+                    <article class="activity-item">
+                        <p><strong>Gig posted:</strong> Nairobi Learning Centre added Technology Article Writer.</p>
+                        <time datetime="2026-11-28T14:30">28 Nov 2026 · 14:30</time>
+                    </article>
+                    <article class="activity-item">
+                        <p><strong>Application status updated:</strong> Event Assistant application accepted.</p>
+                        <time datetime="2026-11-27T09:05">27 Nov 2026 · 09:05</time>
+                    </article>
+                    <article class="activity-item">
+                        <p><strong>Student profile created:</strong> A student profile was added.</p>
+                        <time datetime="2026-11-25T16:40">25 Nov 2026 · 16:40</time>
+                    </article>
+                    <article class="activity-item">
+                        <p><strong>Gig posted:</strong> An employer listed a campus event assistant opportunity.</p>
+                        <time datetime="2026-11-20T11:20">20 Nov 2026 · 11:20</time>
+                    </article>
+                </div>
+            </section>
+            <footer class="page-footer"><p>Campus Gig · Admin section</p><a href="admin-dashboard.html">Back to dashboard</a></footer>
+        </main>
+    </div>
+    <script src="auth.js"></script>
+    <script src="gigs.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employer Dashboard | Campus Gig</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">Campus<span>Gig</span></a>
+        <div class="nav-buttons"><a class="btn-login" href="login.html">Sign in</a><a class="button button-primary" href="index.html">Home</a></div>
+    </header>
+    <div class="dashboard-layout">
+        <aside class="sidebar" aria-label="Employer navigation">
+            <p class="sidebar-label">EMPLOYER MENU</p>
+            <nav class="sidebar-nav">
+                <a class="nav-link active" href="employer-dashboard.html" aria-current="page">Dashboard</a>
+                <a class="nav-link" href="post-gig.html">Post a gig</a>
+                <a class="nav-link" href="manage-gigs.html">Manage gigs</a>
+                <a class="nav-link" href="employer-applications.html">Applications</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="demo-notice">Your dashboard is connected to live database records.</div>
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">EMPLOYER DASHBOARD</p>
+                    <h1>Welcome, Nairobi Learning Centre</h1>
+                    <p class="muted-text">Review your posted opportunities and student applications.</p>
+                </div>
+                <a class="button button-primary" href="post-gig.html">Post a gig</a>
+            </section>
+            <section class="summary-grid" aria-label="Employer summary">
+                <article class="summary-card"><p class="summary-label">Gigs posted</p><p class="summary-value">3</p></article>
+                <article class="summary-card"><p class="summary-label">Applications received</p><p class="summary-value">8</p></article>
+                <article class="summary-card"><p class="summary-label">Pending review</p><p class="summary-value">4</p></article>
+            </section>
+            <section class="content-section">
+                <div class="section-heading">
+                    <div><p class="eyebrow">YOUR OPPORTUNITIES</p><h2>Recent gigs</h2></div>
+                    <a class="button button-secondary" href="manage-gigs.html">Manage gigs</a>
+                </div>
+                <div class="gig-list">
+                    <article class="gig-card">
+                        <div class="gig-heading"><div><p class="gig-category">Tutoring</p><h3>Mathematics Tutor</h3></div><p class="gig-pay">KSh 500 <span>/ session</span></p></div>
+                        <p class="gig-description">Support secondary school students with mathematics revision.</p>
+                        <p class="gig-location">Nairobi · Posted 2 Dec 2026</p>
+                    </article>
+                    <article class="gig-card">
+                        <div class="gig-heading"><div><p class="gig-category">Freelance Writing</p><h3>Technology Article Writer</h3></div><p class="gig-pay">KSh 300 <span>/ article</span></p></div>
+                        <p class="gig-description">Write a short, beginner-friendly article about a technology topic.</p>
+                        <p class="gig-location">Remote · Posted 28 Nov 2026</p>
+                    </article>
+                </div>
+            </section>
+            <section class="page-panel">
+                <h2>Application overview</h2>
+                <p class="muted-text">Review and update applications submitted by students.</p>
+                <div class="form-actions"><a class="button button-primary" href="employer-applications.html">View applications</a></div>
+            </section>
+            <footer class="page-footer"><p>Campus Gig · Employer section</p><a href="index.html">Return to home</a></footer>
+        </main>
+    </div>
+    <script src="auth.js"></script>
+    <script src="gigs.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | Campus Gig</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="index.html">Campus<span>Gig</span></a>
+        <div class="nav-buttons">
+            <a class="btn-login" href="login.html">Sign in</a>
+            <a class="button button-primary" href="index.html">Home</a>
+        </div>
+    </header>
+    <div class="dashboard-layout">
+        <aside class="sidebar" aria-label="Student navigation">
+            <p class="sidebar-label">STUDENT MENU</p>
+            <nav class="sidebar-nav">
+                <a class="nav-link" href="student-dashboard.html">Dashboard</a>
+                <a class="nav-link" href="browse-gigs.html">Browse gigs</a>
+                <a class="nav-link active" href="my-applications.html" aria-current="page">My applications</a>
+                <a class="nav-link" href="student-profile.html">My profile</a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <div class="demo-notice">Your applications are loaded from the database.</div>
+            <section class="page-heading">
+                <p class="eyebrow">STUDENT ACTIVITY</p>
+                <h1>My applications</h1>
+                <p class="muted-text">Check the status of applications you have sent.</p>
+            </section>
+            <section class="page-panel">
+                <div class="filter-row">
+                    <label for="applicationSearch">Search applications</label>
+                    <input id="applicationSearch" type="search" placeholder="Search by gig title or status" data-filter-target="applicationRows">
+                </div>
+                <p class="empty-state" data-no-results hidden>No applications match that search.</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th scope="col">Gig</th><th scope="col">Applied</th><th scope="col">Payment</th><th scope="col">Status</th></tr>
+                        </thead>
+                        <tbody id="applicationRows"></tbody>
+                    </table>
+                </div>
+            </section>
+            <footer class="page-footer">
+                <p>Campus Gig · Student section</p>
+                <a href="browse-gigs.html">Browse gigs</a>
+            </footer>
+        </main>
+    </div>
+    <script src="portal.js"></script>
+    <script src="auth.js"></script>
+    <script src="gigs.js"></script>
+</body>
+</html>
