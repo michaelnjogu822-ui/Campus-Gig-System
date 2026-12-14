@@ -1,0 +1,17 @@
+{
+  "name": "campus-gig",
+  "private": true,
+  "scripts": {
+    "start": "node backend/server.js",
+    "check": "node --check backend/server.js && node --check frontend/auth.js && node --check frontend/portal.js && node --check frontend/gigs.js",
+    "migrate:neon": "node scripts/migrate_to_neon.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "mysql2": "^3.14.1",
+    "pg": "^8.23.1"
+  }
+}

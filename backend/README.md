@@ -22,4 +22,15 @@ The project uses the existing HTML frontend, a small Node.js API, and the MySQL 
 
 Create an Employer account, post a gig, and edit or delete it from **Manage gigs**. Then create a Student account, browse the gig, submit an application, and see it under **My applications**. The employer can see received applications under **Applications**.
 
-Accounts, gigs, and applications are saved in MySQL. The local demo's sign-in session is kept in server memory, so restarting the server signs users out but does not remove their database records.
+Accounts, gigs, applications and profiles are saved in MySQL. Server sessions are signed in an HttpOnly cookie, so the API is compatible with serverless hosting.
+
+## Deploy to Vercel
+
+The repository includes a root `vercel.json` for an all-in-one deployment and separate `backend/vercel.json`
+and `frontend/vercel.json` configurations for two Vercel projects.
+
+For a backend Vercel project, set `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`,
+`SESSION_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`. A provider may instead supply `DATABASE_URL`;
+`DATABASE_URL` is supported directly. Set `DB_SSL=true` when the cloud MySQL provider requires SSL.
+
+For a frontend-only Vercel project, set `API_URL` to the deployed backend URL, then redeploy.

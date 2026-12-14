@@ -1,12 +1,15 @@
 const path = require("path");
 require("dotenv").config({ path: path.join(__dirname, ".env") });
+require("dotenv").config({ path: path.join(__dirname, "..", ".env.local") });
 
 const bcrypt = require("bcryptjs");
 const express = require("express");
-const session = require("express-session");
-const mysql = require("mysql2/promise");
+const { Pool } = require("pg");
+const crypto = require("crypto");
 
-const requiredEnvironment = ["DB_USER", "DB_NAME", "SESSION_SECRET"];
+const requiredEnvironment = process.env.DATABASE_URL
+    ? ["SESSION_SECRET"]
+    : ["DB_USER", "DB_NAME", "SESSION_SECRET"];
 const missingEnvironment = requiredEnvironment.filter(function (name) {
     return !process.env[name];
 });
@@ -15,16 +18,43 @@ if (missingEnvironment.length > 0) {
     throw new Error("Missing required .env settings: " + missingEnvironment.join(", "));
 }
 
-const pool = mysql.createPool({
-    host: process.env.DB_HOST || "localhost",
-    port: Number(process.env.DB_PORT || 3306),
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD || "",
-    database: process.env.DB_NAME,
-    waitForConnections: true,
-    connectionLimit: 10,
-    decimalNumbers: true
-});
+const pool = process.env.DATABASE_URL
+    ? new Pool({
+        connectionString: process.env.DATABASE_URL,
+        ssl: { rejectUnauthorized: false },
+        max: 5
+    })
+    : new Pool({
+        host: process.env.DB_HOST || "localhost",
+        port: Number(process.env.DB_PORT || 3306),
+        user: process.env.DB_USER,
+        password: process.env.DB_PASSWORD || "",
+        database: process.env.DB_NAME,
+        ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: true } : false,
+        max: 5
+    });
+
+const originalPoolQuery = pool.query.bind(pool);
+pool.execute = async function (sql, parameters) {
+    let index = 0;
+    const postgresSql = sql.replace(/\?/g, function () {
+        index += 1;
+        return "$" + index;
+    });
+    const result = await originalPoolQuery(postgresSql, parameters || []);
+    const insertId = result.rows[0] && (
+        result.rows[0].user_id
+        || result.rows[0].gig_id
+        || result.rows[0].application_id
+        || result.rows[0].profile_id
+        || result.rows[0].review_id
+        || result.rows[0].contract_id
+    );
+    return [result.rows, {
+        affectedRows: result.rowCount,
+        insertId: insertId
+    }];
+};
 
 const app = express();
 
@@ -33,17 +63,69 @@ app.use(function (req, res, next) {
     req.body = req.body || {};
     next();
 });
-app.use(session({
-    name: "campusgig.sid",
-    secret: process.env.SESSION_SECRET,
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-        httpOnly: true,
-        sameSite: "lax",
-        maxAge: 24 * 60 * 60 * 1000
+function setSessionCookie(req, res) {
+    if (!req.session.user) {
+        res.setHeader("Set-Cookie", "campusgig.sid=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0");
+        return;
     }
-}));
+
+    const payload = Buffer.from(JSON.stringify({
+        user: req.session.user,
+        expires: Date.now() + 24 * 60 * 60 * 1000
+    }), "utf8").toString("base64url");
+    const signature = crypto
+        .createHmac("sha256", process.env.SESSION_SECRET)
+        .update(payload)
+        .digest("base64url");
+    const secure = req.headers["x-forwarded-proto"] === "https"
+        ? "; Secure"
+        : "";
+    res.setHeader("Set-Cookie",
+        "campusgig.sid=" + payload + "." + signature +
+        "; Path=/; HttpOnly; SameSite=Lax; Max-Age=86400" + secure);
+}
+
+app.use(function (req, res, next) {
+    req.session = {
+        user: null,
+        regenerate: function (callback) {
+            req.session.user = null;
+            req._sessionChanged = true;
+            callback(null);
+        },
+        destroy: function (callback) {
+            req.session.user = null;
+            req._sessionChanged = true;
+            callback(null);
+        }
+    };
+
+    const rawCookie = req.headers.cookie || "";
+    const match = rawCookie.match(/(?:^|;\s*)campusgig\.sid=([^;]+)/);
+    if (match) {
+        const parts = match[1].split(".");
+        if (parts.length === 2) {
+            const payload = parts[0];
+            const signature = parts[1];
+            const expected = crypto
+                .createHmac("sha256", process.env.SESSION_SECRET)
+                .update(payload)
+                .digest("base64url");
+            if (signature.length === expected.length &&
+                crypto.timingSafeEqual(Buffer.from(signature), Buffer.from(expected))) {
+                try {
+                    const decoded = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+                    if (decoded.expires && decoded.expires > Date.now()) {
+                        req.session.user = decoded.user;
+                    }
+                } catch (error) {
+                    req.session.user = null;
+                }
+            }
+        }
+    }
+    next();
+});
 
 function sendError(res, status, message) {
     return res.status(status).json({ error: message });
@@ -71,7 +153,7 @@ function requireRole(role) {
     };
 }
 
-function createSession(req, user) {
+function createSession(req, res, user) {
     return new Promise(function (resolve, reject) {
         req.session.regenerate(function (error) {
             if (error) {
@@ -85,6 +167,7 @@ function createSession(req, user) {
                 email: user.email,
                 role: user.role
             };
+            setSessionCookie(req, res);
             resolve();
         });
     });
@@ -185,7 +268,7 @@ app.post("/api/auth/register", async function (req, res, next) {
 
         const passwordHash = await bcrypt.hash(password, 10);
         const [result] = await pool.execute(
-            "INSERT INTO users (username, email, password_hash, role) VALUES (?, ?, ?, ?)",
+            "INSERT INTO users (username, email, password_hash, role) VALUES (?, ?, ?, ?) RETURNING user_id",
             [username, email, passwordHash, role]
         );
         const user = {
@@ -195,10 +278,10 @@ app.post("/api/auth/register", async function (req, res, next) {
             role: role
         };
 
-        await createSession(req, user);
+        await createSession(req, res, user);
         res.status(201).json({ user: req.session.user });
     } catch (error) {
-        if (error.code === "ER_DUP_ENTRY") {
+        if (error.code === "23505") {
             return sendError(res, 409, "That username or email is already registered.");
         }
         next(error);
@@ -213,6 +296,24 @@ app.post("/api/auth/login", async function (req, res, next) {
         const password = typeof req.body.password === "string"
             ? req.body.password
             : "";
+
+        if (
+            process.env.ADMIN_EMAIL
+            && process.env.ADMIN_PASSWORD
+            && email === process.env.ADMIN_EMAIL.trim().toLowerCase()
+        ) {
+            if (password !== process.env.ADMIN_PASSWORD) {
+                return sendError(res, 401, "Email or password is incorrect.");
+            }
+            const adminHash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
+            await pool.execute(
+                `INSERT INTO users (username, email, password_hash, role)
+                 VALUES ('Campus Admin', ?, ?, 'admin')
+                 ON CONFLICT (email) DO UPDATE SET password_hash = EXCLUDED.password_hash, role = 'admin'`,
+                [email, adminHash]
+            );
+        }
+
         const [users] = await pool.execute(
             "SELECT user_id, username, email, password_hash, role FROM users WHERE LOWER(email) = ? LIMIT 1",
             [email]
@@ -228,7 +329,7 @@ app.post("/api/auth/login", async function (req, res, next) {
             return sendError(res, 401, "Email or password is incorrect.");
         }
 
-        await createSession(req, user);
+        await createSession(req, res, user);
         res.json({ user: req.session.user });
     } catch (error) {
         next(error);
@@ -241,8 +342,7 @@ app.post("/api/auth/logout", requireUser, function (req, res, next) {
             next(error);
             return;
         }
-
-        res.clearCookie("campusgig.sid", { httpOnly: true, sameSite: "lax" });
+        setSessionCookie(req, res);
         res.json({ message: "Signed out." });
     });
 });
@@ -313,7 +413,7 @@ app.post("/api/gigs", requireRole("employer"), async function (req, res, next) {
         }
 
         const [result] = await pool.execute(
-            "INSERT INTO gigs (employer_id, category_id, title, description, location, pay) VALUES (?, ?, ?, ?, ?, ?)",
+            "INSERT INTO gigs (employer_id, category_id, title, description, location, pay) VALUES (?, ?, ?, ?, ?, ?) RETURNING gig_id",
             [
                 req.session.user.id,
                 input.value.categoryId,
@@ -326,7 +426,7 @@ app.post("/api/gigs", requireRole("employer"), async function (req, res, next) {
 
         res.status(201).json({ gig_id: result.insertId });
     } catch (error) {
-        if (error.code === "ER_NO_REFERENCED_ROW_2") {
+        if (error.code === "23503") {
             return sendError(res, 400, "Choose a category that exists.");
         }
         next(error);
@@ -408,12 +508,12 @@ app.post("/api/gigs/:id/applications", requireRole("student"), async function (r
         }
 
         const [result] = await pool.execute(
-            "INSERT INTO applications (gig_id, student_id, message) VALUES (?, ?, ?)",
+            "INSERT INTO applications (gig_id, student_id, message) VALUES (?, ?, ?) RETURNING application_id",
             [req.params.id, req.session.user.id, message]
         );
         res.status(201).json({ application_id: result.insertId });
     } catch (error) {
-        if (error.code === "ER_DUP_ENTRY") {
+        if (error.code === "23505") {
             return sendError(res, 409, "You have already applied to this gig.");
         }
         next(error);
@@ -491,15 +591,18 @@ app.put("/api/profile", requireRole("student"), async function (req, res, next) 
         await pool.execute(
             `INSERT INTO student_profiles (user_id, full_name, major, year_of_study, resume_link)
              VALUES (?, ?, ?, ?, ?)
-             ON DUPLICATE KEY UPDATE full_name = VALUES(full_name), major = VALUES(major),
-                 year_of_study = VALUES(year_of_study), resume_link = VALUES(resume_link)`,
+             ON CONFLICT (user_id) DO UPDATE SET
+                 full_name = EXCLUDED.full_name,
+                 major = EXCLUDED.major,
+                 year_of_study = EXCLUDED.year_of_study,
+                 resume_link = EXCLUDED.resume_link`,
             [req.session.user.id, fullName, major || null, year, resumeLink || null]
         );
 
         req.session.user.email = email;
         res.json({ message: "Profile updated." });
     } catch (error) {
-        if (error.code === "ER_DUP_ENTRY") {
+        if (error.code === "23505") {
             return sendError(res, 409, "That email is already registered.");
         }
         next(error);
@@ -741,13 +844,13 @@ async function startServer() {
             await pool.execute(
                 `INSERT INTO users (username, email, password_hash, role)
                  VALUES ('Campus Admin', ?, ?, 'admin')
-                 ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash), role = 'admin'`,
+                 ON CONFLICT (email) DO UPDATE SET password_hash = EXCLUDED.password_hash, role = 'admin'`,
                 [adminEmail, adminHash]
             );
         }
     }
 
-    const connection = await pool.getConnection();
+    const connection = await pool.connect();
     connection.release();
 
     const port = Number(process.env.PORT || 3000);
@@ -756,7 +859,11 @@ async function startServer() {
     });
 }
 
-startServer().catch(function (error) {
-    console.error("Campus Gig could not connect to MySQL:", error.message);
-    process.exitCode = 1;
-});
+if (require.main === module) {
+    startServer().catch(function (error) {
+        console.error("Campus Gig could not connect to the database:", error.message);
+        process.exitCode = 1;
+    });
+}
+
+module.exports = app;
