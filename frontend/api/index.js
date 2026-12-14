@@ -44,7 +44,11 @@ module.exports = async function handler(req, res) {
         });
         res.statusCode = response.status;
         response.headers.forEach(function (value, name) {
-            if (name !== "transfer-encoding") {
+            if (
+                name !== "transfer-encoding"
+                && name !== "content-encoding"
+                && name !== "content-length"
+            ) {
                 res.setHeader(name, value);
             }
         });
